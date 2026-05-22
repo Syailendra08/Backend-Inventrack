@@ -5,6 +5,7 @@ const loanController = require('../controller/loan.controller')
 const returnController = require('../controller/return.controller')
 const upload = require('../middlewares/upload')
 
+router.get('/', loanController.getLoan);
 router.post('/', upload.none(), loanController.createLoan)
 router.get('/:id/return', returnController.createReturn)
 

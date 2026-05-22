@@ -1,6 +1,6 @@
 const express = require('express')
 const app = express()
-const port = 5000
+const port = 3000
 
 // mencoba koneksi ke database serta menyambungkan model ke db
 const db = require('./models')
@@ -9,6 +9,7 @@ const loanRoutes = require('./routes/loan.routes')
 const returnRoutes = require('./routes/return.routes')
 const loginRoutes = require('./routes/login.routes')
 const { verifyToken } = require('./middlewares/auth')
+const cors = require("cors");
 
 db.sequelize.authenticate()
     .then(() => console.log("Database berhasil tersambung"))
@@ -20,6 +21,9 @@ const methodOverride = require('method-override');
 // app.use : memasang middleware atau menghubungkan route ke aplikasi
 // express.json() : middleware umum, untuk mengakses json body pada payload (postman/input)
 app.use(express.json())
+
+
+app.use(cors());
 app.use(methodOverride('_method'))
 // membuat file yg tersimpan di folder uploads, bisa dimunculkan di browser nantinya
 app.use('/uploads', express.static('uploads'))

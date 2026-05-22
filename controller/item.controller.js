@@ -127,7 +127,7 @@ module.exports = {
             const updateProcess = await Item.update({
                 name: name,
                 stock: stock,
-                image: (req.file ? req.file.filename : item.image)
+                image: (req.file ? req.file.filename : item.getDataValue('image'))
             }, {
                 where: {id: id}
             });
